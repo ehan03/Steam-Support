@@ -27,7 +27,7 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install requests fake-useragent
 
       - name: Scrape Steam support data
         run: python -m src.ingestion.scrape
