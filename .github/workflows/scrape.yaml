@@ -2,22 +2,16 @@
 name: Scraping Workflow
 
 on:
-  schedule:
-    - cron: "47 * * * *" # Every hour at :17 UTC
   workflow_dispatch:
+  schedule:
+    - cron: "27 * * * *"
 
 permissions:
   contents: write
 
-concurrency:
-  group: scrape
-  cancel-in-progress: false
-
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
     steps:
       - uses: actions/checkout@v7
 
@@ -34,12 +28,9 @@ jobs:
 
       - name: Commit new snapshot
         run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add data/data.jsonl data/latest_snapshot.txt
-
-          git diff --cached --quiet || (
-            git commit -m "snapshot $(date -u +%Y-%m-%d-%H%M)"
-            git push
-          )
+          git add -A
+          timestamp=$(date -u)
+          git commit -m "Latest data: ${timestamp}" || exit 0
+          git push
