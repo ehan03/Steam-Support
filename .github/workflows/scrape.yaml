@@ -1,9 +1,9 @@
 
-name: scrape
+name: Scraping Workflow
 
 on:
   schedule:
-    - cron: "17 * * * *" # Every hour at :17 UTC
+    - cron: "47 * * * *" # Every hour at :17 UTC
   workflow_dispatch:
 
 permissions:
